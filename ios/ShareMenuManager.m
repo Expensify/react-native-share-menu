@@ -6,7 +6,11 @@
 //
 
 #import "ShareMenuManager.h"
+#if __has_include(<RNShareMenu/RNShareMenu-Swift.h>)
+#import <RNShareMenu/RNShareMenu-Swift.h>
+#else
 #import "RNShareMenu-Swift.h"
+#endif
 
 #import <React/RCTLinkingManager.h>
 
