@@ -1,8 +1,8 @@
 buildscript {
     ext {
-        rnsmDefaultTargetSdkVersion = 31
-        rnsmDefaultCompileSdkVersion = 31
-        rnsmDefaultMinSdkVersion = 21
+        rnsmDefaultTargetSdkVersion = 36
+        rnsmDefaultCompileSdkVersion = 36
+        rnsmDefaultMinSdkVersion = 24
     }
     ext.safeExtGet = {prop, fallback ->
         rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
@@ -10,25 +10,34 @@ buildscript {
 }
 
 apply plugin: 'com.android.library'
+apply plugin: 'com.facebook.react'
 
 android {
+    namespace 'com.meedan'
+
     compileSdkVersion safeExtGet('compileSdkVersion', rnsmDefaultCompileSdkVersion)
 
     defaultConfig {
-        minSdkVersion safeExtGet('minSdkVersion', rnsmDefaultCompileSdkVersion)
-        targetSdkVersion safeExtGet('targetSdkVersion', rnsmDefaultCompileSdkVersion)
+        minSdkVersion safeExtGet('minSdkVersion', rnsmDefaultMinSdkVersion)
+        targetSdkVersion safeExtGet('targetSdkVersion', rnsmDefaultTargetSdkVersion)
         versionCode 1
         versionName "1.0"
-        ndk {
-            abiFilters "armeabi-v7a", "x86"
-        }
     }
     lintOptions {
        warning 'InvalidPackage'
     }
 }
 
+// Inert on a React Native Gradle plugin that reads package.json's codegenConfig, which these
+// values mirror. An older plugin would otherwise generate the spec under a package and name
+// ShareMenuModule does not compile against.
+react {
+    jsRootDir = file("../src/")
+    libraryName = "RNShareMenuSpec"
+    codegenJavaPackageName = "com.meedan"
+}
+
 dependencies {
-    //noinspection GradleDynamicVersion
-    implementation 'com.facebook.react:react-native:+'
+    // Version comes from the React Native Gradle plugin, which forces it across the root project.
+    implementation 'com.facebook.react:react-android'
 }

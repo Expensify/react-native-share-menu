@@ -21,5 +21,13 @@
   },
   "homepage": "https://github.com/meedan/react-native-share-menu",
   "license": "MIT",
-  "readmeFilename": "README.md"
+  "readmeFilename": "README.md",
+  "codegenConfig": {
+    "name": "RNShareMenuSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.meedan"
+    }
+  }
 }

@@ -4,7 +4,6 @@ import com.facebook.react.bridge.ActivityEventListener;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContext;
-import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.ReadableMap;
@@ -16,12 +15,11 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 
-public class ShareMenuModule extends ReactContextBaseJavaModule implements ActivityEventListener {
+public class ShareMenuModule extends NativeShareMenuSpec implements ActivityEventListener {
 
   // Events
   final String NEW_SHARE_EVENT = "NewShareEvent";
@@ -37,12 +35,6 @@ public class ShareMenuModule extends ReactContextBaseJavaModule implements Activ
     mReactContext = reactContext;
 
     mReactContext.addActivityEventListener(this);
-  }
-
-  @NonNull
-  @Override
-  public String getName() {
-    return "ShareMenu";
   }
 
   @Nullable
@@ -85,6 +77,7 @@ public class ShareMenuModule extends ReactContextBaseJavaModule implements Activ
   }
 
   @ReactMethod
+  @Override
   public void getSharedText(Callback successCallback) {
     Activity currentActivity = getCurrentActivity();
 
@@ -113,12 +106,14 @@ public class ShareMenuModule extends ReactContextBaseJavaModule implements Activ
   }
 
   @ReactMethod
+  @Override
   public void addListener(String eventName) {
     // Required for RN built in Event Emitter Calls.
   }
 
   @ReactMethod
-  public void removeListeners(Integer count) {
+  @Override
+  public void removeListeners(double count) {
     // Required for RN built in Event Emitter Calls.
   }
 

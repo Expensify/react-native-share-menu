@@ -1,6 +1,14 @@
-import { NativeModules, NativeEventEmitter } from "react-native";
+import {
+  NativeModules,
+  NativeEventEmitter,
+  TurboModuleRegistry,
+} from "react-native";
 
-const { ShareMenu } = NativeModules;
+const ShareMenu =
+  TurboModuleRegistry.get("ShareMenu") ?? NativeModules.ShareMenu;
+const ShareMenuReactViewModule =
+  TurboModuleRegistry.get("ShareMenuReactView") ??
+  NativeModules.ShareMenuReactView;
 
 const EventEmitter = new NativeEventEmitter(ShareMenu);
 
@@ -8,16 +16,16 @@ const NEW_SHARE_EVENT_NAME = "NewShareEvent";
 
 export const ShareMenuReactView = {
   dismissExtension(error = null) {
-    NativeModules.ShareMenuReactView.dismissExtension(error);
+    ShareMenuReactViewModule.dismissExtension(error);
   },
   openApp() {
-    NativeModules.ShareMenuReactView.openApp();
+    ShareMenuReactViewModule.openApp();
   },
   continueInApp(extraData = null) {
-    NativeModules.ShareMenuReactView.continueInApp(extraData);
+    ShareMenuReactViewModule.continueInApp(extraData);
   },
   data() {
-    return NativeModules.ShareMenuReactView.data();
+    return ShareMenuReactViewModule.data();
   },
 };
 

@@ -26,7 +26,7 @@ At the command line, in the project directory:
 react-native link
 ```
 
-## [Android Instructions](ANDROID_INSTRUCTIONS.md)
+## [Android Instructions](ANDROID_INSTRUCTIONS.md) (requires React Native's New Architecture)
 
 ## [iOS Instructions](IOS_INSTRUCTIONS.md)
 
