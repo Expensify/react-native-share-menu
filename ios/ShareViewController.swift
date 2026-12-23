@@ -14,6 +14,7 @@ import UIKit
 import Social
 import RNShareMenu
 
+@available(iOSApplicationExtension, unavailable)
 class ShareViewController: SLComposeServiceViewController {
   var hostAppId: String?
   var hostAppUrlScheme: String?
@@ -222,18 +223,16 @@ class ShareViewController: SLComposeServiceViewController {
       return
     }
     
-    let url = URL(string: urlScheme)
-    let selectorOpenURL = sel_registerName("openURL:")
-    var responder: UIResponder? = self
-    
-    while responder != nil {
-      if responder?.responds(to: selectorOpenURL) == true {
-        responder?.perform(selectorOpenURL, with: url)
-      }
-      responder = responder!.next
+    guard let url = URL(string: urlScheme) else {
+      exit(withError: NO_INFO_PLIST_URL_SCHEME_ERROR)
+      return
     }
-    
-    completeRequest()
+
+    DispatchQueue.main.async {
+      UIApplication.shared.open(url, options: [:]) { _ in
+        self.completeRequest()
+      }
+    }
   }
   
   func completeRequest() {

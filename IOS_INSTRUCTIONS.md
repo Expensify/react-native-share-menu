@@ -154,3 +154,19 @@ Finally, in your `AppDelegate.m` add the following:
     }
 @end
 ```
+
+## Troubleshooting
+
+### `'ShareViewController' is unavailable in application extensions for iOS`
+
+`ShareViewController` opens your host app through `UIApplication.shared.open`, which is not
+available to app extensions, so the class is marked
+`@available(iOSApplicationExtension, unavailable)`. If you write your own subclass of it in your
+share extension target, add the same annotation above your class declaration:
+
+```swift
+@available(iOSApplicationExtension, unavailable)
+class MyShareViewController: ShareViewController {
+  ...
+}
+```

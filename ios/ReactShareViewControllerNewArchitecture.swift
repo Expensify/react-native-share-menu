@@ -16,6 +16,7 @@ private class ShareReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
   }
 }
 
+@available(iOSApplicationExtension, unavailable)
 class ReactShareViewController: ShareViewController, ReactShareViewDelegate {
   // The factory holds its delegate weakly, so both must live as long as the view.
   private let reactNativeDelegate = ShareReactNativeDelegate()
