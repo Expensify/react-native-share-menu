@@ -1,5 +1,10 @@
 # Android Installation
 
+> **The Android library requires React Native's New Architecture.** It is registered as a Turbo Module, so an
+> app still running the old architecture does not receive the module at runtime and the first call to it fails.
+> Building it also needs a React Native new enough to ship the React Native Gradle plugin (0.71+), which runs
+> the codegen the module is compiled against. iOS is unaffected and still works on both architectures.
+
 <details>
 <summary>Manual Install</summary>
 
